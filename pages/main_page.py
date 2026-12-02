@@ -76,6 +76,5 @@ class MainPage(BasePage):
                 lambda d: self.get_ingredient_counter() > before
             )
         except TimeoutException:
-            # перетаскивание мышью не сработало — пробуем JS-вариант
             self.drag_and_drop_js(source, target)
 

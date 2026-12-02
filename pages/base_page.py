@@ -23,7 +23,6 @@ class BasePage:
         try:
             self.wait.until(EC.element_to_be_clickable(locator)).click()
         except ElementClickInterceptedException:
-            # если клик перехватил другой элемент — кликаем через JS
             element = self.driver.find_element(*locator)
             self.driver.execute_script("arguments[0].click();", element)
 
