@@ -1,0 +1,15 @@
+venv/
+.venv/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+allure_results/
+allure-report/
+
+.idea/
+.vscode/
+
+*.log
+geckodriver.log
