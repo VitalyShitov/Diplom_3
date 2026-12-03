@@ -6,9 +6,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 
-allure_results/
-allure-report/
-
 .idea/
 .vscode/
 

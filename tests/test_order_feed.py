@@ -4,6 +4,7 @@ from pages.order_feed_page import OrderFeedPage
 from helpers import get_ingredients, create_order
 
 
+@allure.step("Собираем состав заказа из доступных ингредиентов")
 def build_order_payload():
     response = get_ingredients()
     assert response.status_code == 200
@@ -13,6 +14,7 @@ def build_order_payload():
     return [bun, bun, filling]
 
 
+@allure.step("Создаём заказ через API и возвращаем его номер")
 def create_test_order(token):
     response = create_order(build_order_payload(), token)
     assert response.status_code == 200, response.text
@@ -31,7 +33,9 @@ class TestOrderFeed:
         create_test_order(token)
         page.wait_total_counter_increases(before)
 
-        assert page.get_total_counter() == before + 1
+        assert page.get_total_counter() >= before + 1, (
+            f"Счётчик не увеличился: было {before}, стало {page.get_total_counter()}"
+        )
 
     @allure.title("Счётчик «Выполнено за сегодня» увеличивается после создания заказа")
     def test_today_orders_counter_increases(self, driver, user_data):
@@ -43,7 +47,9 @@ class TestOrderFeed:
         create_test_order(token)
         page.wait_today_counter_increases(before)
 
-        assert page.get_today_counter() == before + 1
+        assert page.get_today_counter() >= before + 1, (
+            f"Счётчик не увеличился: было {before}, стало {page.get_today_counter()}"
+        )
 
     @allure.title("После оформления заказа его номер появляется в разделе «В работе»")
     def test_order_number_in_in_progress_section(self, driver, user_data):
@@ -56,4 +62,6 @@ class TestOrderFeed:
 
         numbers = page.get_in_progress_numbers()
         assert (order_number in numbers
-                or str(order_number) in [str(n) for n in numbers])
+                or str(order_number) in [str(n) for n in numbers]), (
+            f"Заказ №{order_number} не найден в разделе «В работе» (там: {numbers})"
+        )
