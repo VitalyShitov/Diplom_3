@@ -1,0 +1,16 @@
+venv/
+.venv/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pyc
+
+.idea/
+.vscode/
+
+*.log
+geckodriver.log
+
+.DS_Store
+Thumbs.db
