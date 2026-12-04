@@ -22,6 +22,7 @@ class OrderFeedPage(BasePage):
     )
 
     @staticmethod
+    @allure.step("Разбираем текст счётчика в число: {text}")
     def _parse_counter(text):
         return int(re.sub(r"\D", "", text))
 
